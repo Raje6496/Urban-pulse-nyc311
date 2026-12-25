@@ -132,16 +132,20 @@ Urban_Pulse/
 ### Screenshots
 
 **KPI Dashboard**
-![KPI Dashboard](images/kpi_dashboard.png)
+![KPI Dashboard](<img width="822" height="3078" alt="kpi_dashboard" src="https://github.com/user-attachments/assets/bf530442-4d45-4fa7-a8d5-60f823457b37" />
+)
 
 **Volume & Trends**
-![Volume & Trends](images/volume_trends.png)
+![Volume & Trends](<img width="822" height="2552" alt="volume_trends" src="https://github.com/user-attachments/assets/0307a602-666c-405d-99d5-fdc570446263" />
+)
 
 **Resolution Analysis**
-![Resolution Analysis](images/resolution_analysis.png)
+![Resolution Analysis](<img width="822" height="3486" alt="resolution_analysis" src="https://github.com/user-attachments/assets/134a1ebc-ebab-490f-a107-f89d0804ee9c" />
+)
 
 **Geography**
-![Geography](images/geography.png)
+![Geography](<img width="823" height="1089" alt="geography" src="https://github.com/user-attachments/assets/d8d2cc96-33ce-4cfa-b8fa-204ec137a8b0" />
+)
 
 > Recorded closure is based on closure status and does not measure citizen satisfaction. The 72-hour threshold is a project-defined cut-off, not an official service-level standard.
 
