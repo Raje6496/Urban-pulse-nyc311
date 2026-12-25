@@ -1,0 +1,19 @@
+Field,Source/Derived,Meaning,Data type,Non-null,Missing,Missing %,Transformation,Analytical use
+unique_key,Source,Unique 311 request ID,object,100000,0,0.0,Kept as text; checked for duplicates (0 found),"Primary key, distinct request count"
+created_date,Source,Date and time the request was created,datetime64[ns],100000,0,0.0,Parsed to datetime,"Trends, weekday/hour demand, resolution time"
+closed_date,Source,Date and time the request was closed,datetime64[ns],67231,32769,32.77,Parsed to datetime; missing kept as NULL (request not closed),"Closure rate, resolution time"
+agency,Source,"City agency responsible (e.g. NYPD, HPD)",object,100000,0,0.0,Whitespace trimmed,"Agency workload, median resolution by agency"
+complaint_type,Source,Main complaint category,object,100000,0,0.0,Whitespace trimmed,"Top categories, median resolution by category"
+descriptor,Source,More detail about the complaint,object,98179,1821,1.82,Whitespace trimmed; missing kept,Context only
+borough,Source,NYC borough of the request,object,100000,0,0.0,Whitespace trimmed; 'Unspecified' kept,"Borough volume, closure rate by borough"
+status,Source,"Recorded status (Closed, In Progress, Open...)",object,100000,0,0.0,Whitespace trimmed,Status distribution
+latitude,Source,Latitude of the request location,float64,98551,1449,1.45,Converted to numeric; validated inside NYC bounds,"Geographic concentration, map"
+longitude,Source,Longitude of the request location,float64,98551,1449,1.45,Converted to numeric; validated inside NYC bounds,"Geographic concentration, map"
+invalid_closure,Derived,True if closed_date is earlier than created_date,bool,100000,0,0.0,Flag only; records not deleted,Data-quality check
+year,Derived,Year of created_date,int32,100000,0,0.0,Extracted from created_date,Temporal grouping
+month,Derived,Month number of created_date,int32,100000,0,0.0,Extracted from created_date,Temporal grouping
+year_month,Derived,Year-month of created_date (YYYY-MM),object,100000,0,0.0,"Extracted from created_date, stored as text",Monthly trend
+weekday,Derived,Day name of created_date,object,100000,0,0.0,Extracted from created_date,Weekday demand
+hour,Derived,Hour of day (0-23) of created_date,int32,100000,0,0.0,Extracted from created_date,Hourly demand
+resolution_hours,Derived,Hours between creation and closure,float64,67169,32831,32.83,Calculated only for valid closed records; others NULL,"Resolution statistics, KPIs, outliers"
+outlier_flag,Derived,True if resolution_hours is outside Q1-1.5*IQR / Q3+1.5*IQR,boolean,67169,32831,32.83,Flag only; outliers retained,Outlier investigation
