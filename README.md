@@ -129,50 +129,8 @@ Urban_Pulse/
 
 **Filters:** created date, borough, complaint type. The dashboard also has empty-state and connection-error handling and a CSV download.
 
-### Screenshots
 
-**KPI Dashboard**
-![KPI Dashboard](<img width="822" height="3078" alt="kpi_dashboard" src="https://github.com/user-attachments/assets/bf530442-4d45-4fa7-a8d5-60f823457b37" />
-)
 
-**Volume & Trends**
-![Volume & Trends](<img width="822" height="2552" alt="volume_trends" src="https://github.com/user-attachments/assets/0307a602-666c-405d-99d5-fdc570446263" />
-)
-
-**Resolution Analysis**
-![Resolution Analysis](<img width="822" height="3486" alt="resolution_analysis" src="https://github.com/user-attachments/assets/134a1ebc-ebab-490f-a107-f89d0804ee9c" />
-)
-
-**Geography**
-![Geography](<img width="823" height="1089" alt="geography" src="https://github.com/user-attachments/assets/d8d2cc96-33ce-4cfa-b8fa-204ec137a8b0" />
-)
-
-> Recorded closure is based on closure status and does not measure citizen satisfaction. The 72-hour threshold is a project-defined cut-off, not an official service-level standard.
-
----
-
-## ▶️ How to Run
-
-### 1. Notebook (Google Colab)
-1. Put `urban_pulse_raw.csv` in `Google Drive/MyDrive/Urban_Pulse/`.
-2. Open `UrbanPulse_NYC311_Analysis.ipynb` in Colab and keep `RUN_API = False`. With that setting the notebook loads the saved snapshot instead of calling the API.
-3. **Runtime → Run all** and allow Drive access. The notebook exports `NYC_311_Final_Cleaned_Dataset.csv`.
-
-Set `RUN_API = True` only to pull a fresh extract. The data will then change.
-
-### 2. MySQL
-1. In MySQL, run `SET GLOBAL local_infile = 1;`. In Workbench, add `OPT_LOCAL_INFILE=1` under **Edit Connection → Advanced → Others**.
-2. Open `sql/urban_pulse_queries.sql`, update the CSV path and run **Part A** once to create and load `service_requests`.
-3. Run the **Part B** analyst queries one at a time (Ctrl + Enter). Do not run the whole file again: Part A drops and recreates the table.
-
-### 3. Dashboard
-```bash
-pip install -r requirements.txt
-streamlit run dashboard/app.py
-```
-The app reads MySQL first, using the `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD` and `MYSQL_DB` environment variables. If MySQL is not available, it falls back to `NYC_311_Final_Cleaned_Dataset.csv`. To run the dashboard in Colab, use the cloudflared tunnel cells in the notebook.
-
----
 
 ## 💡 Key Findings
 
