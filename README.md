@@ -177,4 +177,4 @@ The app reads MySQL first, using the `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `
 
 ## 👤 Author
 
-**[Your Name]** — [LinkedIn](#) · [GitHub](#)
+**[Rajeswari k]** — [LinkedIn](https://www.linkedin.com/in/rajeswarik-sivashankaran) · [GitHub](https://github.com/Raje6496)
